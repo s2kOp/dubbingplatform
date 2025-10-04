@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dubbingplatform"
+version = "0.1.0"
+description = "FFmpeg audio extraction and Whisper ASR CLI"
+authors = [{name = "Rohit"}]
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+	"openai-whisper>=20231117",
+	"srt>=3.5.3",
+	"numpy>=1.23,<2.0",
+	"torch>=2.1",
+	"python-dotenv>=1.0.1",
+]
+
+[project.scripts]
+dub-asr = "dubbingplatform.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["dubbingplatform"]

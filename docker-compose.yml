@@ -1,0 +1,28 @@
+version: "3.9"
+services:
+  api:
+    build: ./
+    container_name: dubbing_api
+    command: uvicorn src.server.main:app --host 0.0.0.0 --port 8000 --workers 1
+    volumes:
+      - ./:/app
+    working_dir: /app
+    ports:
+      - "8000:8000"
+    environment:
+      - HF_TOKEN
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - capabilities: [gpu]
+  web:
+    image: node:20
+    container_name: dubbing_web
+    working_dir: /web
+    volumes:
+      - ./web:/web
+    command: bash -lc "npm install && npm run dev -- --host"
+    ports:
+      - "5173:5173"
+
